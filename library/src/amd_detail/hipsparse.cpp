@@ -503,6 +503,10 @@ namespace hipsparse
             return rocsparse_spmv_alg_csr_stream;
         case HIPSPARSE_SPMV_CSR_SUGON_ALG1: // use "SUGON": use another namespace to avoid furture ALG3 confliction.
             return rocsparse_spmv_alg_csr_line_enhance;
+        case HIPSPARSE_SPMV_CSR_SUGON_ALG2: // use "SUGON" prefix
+            return rocsparse_spmv_alg_csr_flat_atomic;
+        case HIPSPARSE_SPMV_CSR_SUGON_ALG3: // use "SUGON" prefix
+            return rocsparse_spmv_alg_csr_flat_segmented_sum;
         default:
             throw "Non existent hipsparseSpMVAlg_t";
         }
